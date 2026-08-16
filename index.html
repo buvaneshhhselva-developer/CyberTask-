@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberTask — Security Todo</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg1:#06120F;
+  --bg2:#0B211B;
+  --ink:#E9FFF7;
+  --ink-soft:#79A99B;
+
+  --green:#21F3A5;
+  --green-dim:#123D32;
+
+  --cyan:#35D9FF;
+  --cyan-dim:#123842;
+
+  --yellow:#FFD166;
+  --red:#FF5C70;
+
+  --card:#10241F;
+  --card2:#142B25;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+}
+
+body{
+
+  margin:0;
+
+  min-height:100%;
+
+  background:
+
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(33,243,165,.12),
+      transparent 42%
+    ),
+
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(53,217,255,.10),
+      transparent 40%
+    ),
+
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(33,243,165,.07),
+      transparent 45%
+    ),
+
+    var(--bg1);
+
+  color:var(--ink);
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  display:flex;
+
+  justify-content:center;
+
+  padding:
+    42px 18px 90px;
+
+  overflow-x:hidden;
+}
+
+
+.sheet{
+
+  width:100%;
+
+  max-width:700px;
+
+  position:relative;
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:flex-start;
+
+  margin-bottom:25px;
+
+  animation:
+    dropIn .6s
+    cubic-bezier(.34,1.56,.64,1)
+    both;
+}
+
+
+.title{
+
+  font-family:'Orbitron',sans-serif;
+
+  font-weight:700;
+
+  font-size:2rem;
+
+  letter-spacing:-.02em;
+
+  line-height:1;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+
+.title .dot{
+
+  width:13px;
+
+  height:13px;
+
+  border-radius:50%;
+
+  background:var(--green);
+
+  box-shadow:
+    0 0 15px
+    var(--green);
+
+  animation:
+    pulse 2s
+    ease-in-out
+    infinite;
+}
+
+
+.sub{
+
+  font-size:.78rem;
+
+  color:var(--ink-soft);
+
+  margin-top:7px;
+}
+
+
+.security-status{
+
+  background:
+    rgba(33,243,165,.08);
+
+  border:
+    1px solid
+    rgba(33,243,165,.16);
+
+  color:var(--green);
+
+  padding:
+    7px 11px;
+
+  border-radius:999px;
+
+  font-size:.62rem;
+
+  font-weight:700;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:6px;
+}
+
+
+.status-dot{
+
+  width:6px;
+
+  height:6px;
+
+  background:var(--green);
+
+  border-radius:50%;
+
+  box-shadow:
+    0 0 8px
+    var(--green);
+}
+
+
+/* ================= ADD TASK ================= */
+
+.add-row{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-bottom:17px;
+}
+
+
+.add-row input{
+
+  flex:1;
+
+  background:
+    rgba(16,36,31,.92);
+
+  border:
+    1px solid
+    rgba(255,255,255,.05);
+
+  border-radius:16px;
+
+  padding:
+    15px 18px;
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  font-size:.9rem;
+
+  color:var(--ink);
+
+  box-shadow:
+    0 6px 18px
+    rgba(0,0,0,.15);
+
+  transition:.2s;
+}
+
+
+.add-row input::placeholder{
+
+  color:#5E8277;
+}
+
+
+.add-row input:focus{
+
+  outline:none;
+
+  border-color:
+    var(--green);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(33,243,165,.08);
+}
+
+
+.add-row button{
+
+  background:var(--green);
+
+  color:#06120F;
+
+  border:none;
+
+  border-radius:16px;
+
+  padding:
+    0 24px;
+
+  font-family:
+    'Orbitron',
+    sans-serif;
+
+  font-weight:700;
+
+  font-size:.7rem;
+
+  cursor:pointer;
+
+  transition:
+    transform .15s,
+    box-shadow .15s;
+}
+
+
+.add-row button:hover{
+
+  transform:
+    translateY(-2px)
+    rotate(-1deg);
+
+  box-shadow:
+    0 10px 25px
+    rgba(33,243,165,.22);
+}
+
+
+.add-row button:active{
+
+  transform:scale(.96);
+}
+
+
+/* ================= FILTER ================= */
+
+.meta-row{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:15px;
+}
+
+
+.filters{
+
+  display:flex;
+
+  gap:5px;
+
+  background:
+    rgba(16,36,31,.9);
+
+  padding:5px;
+
+  border-radius:999px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.04);
+}
+
+
+.filters button{
+
+  background:none;
+
+  border:none;
+
+  color:var(--ink-soft);
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  font-weight:600;
+
+  font-size:.7rem;
+
+  padding:
+    7px 13px;
+
+  border-radius:999px;
+
+  cursor:pointer;
+
+  transition:.18s;
+}
+
+
+.filters button.active{
+
+  background:var(--green);
+
+  color:#06120F;
+}
+
+
+.progress-wrap{
+
+  font-family:
+    'Orbitron',
+    sans-serif;
+
+  font-size:.65rem;
+
+  color:var(--green);
+
+  font-weight:700;
+}
+
+
+/* ================= PROGRESS ================= */
+
+.progress-bar{
+
+  height:7px;
+
+  background:#102B24;
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  margin-bottom:21px;
+}
+
+
+.progress-fill{
+
+  height:100%;
+
+  width:0%;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--green),
+      var(--cyan)
+    );
+
+  transition:
+    width .5s
+    cubic-bezier(.34,1.2,.64,1);
+
+  box-shadow:
+    0 0 12px
+    rgba(33,243,165,.35);
+}
+
+
+/* ================= TASK ================= */
+
+ul.list{
+
+  list-style:none;
+
+  margin:0;
+
+  padding:0;
+}
+
+
+li.item{
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--card),
+      var(--card2)
+    );
+
+  border:
+    1px solid
+    rgba(255,255,255,.045);
+
+  border-radius:20px;
+
+  padding:16px;
+
+  margin-bottom:12px;
+
+  box-shadow:
+    0 7px 20px
+    rgba(0,0,0,.18);
+
+  transition:
+    transform .2s,
+    box-shadow .2s,
+    border-color .2s;
+}
+
+
+li.item:nth-child(3n+1){
+
+  transform:
+    rotate(-.35deg);
+}
+
+
+li.item:nth-child(3n+2){
+
+  transform:
+    rotate(.4deg);
+}
+
+
+li.item:nth-child(3n){
+
+  transform:
+    rotate(-.2deg);
+}
+
+
+li.item:hover{
+
+  box-shadow:
+    0 14px 30px
+    rgba(0,0,0,.27);
+
+  transform:
+    translateY(-3px)
+    rotate(0);
+
+  border-color:
+    rgba(33,243,165,.18);
+}
+
+
+li.item.done{
+
+  background:
+    linear-gradient(
+      145deg,
+      #102F27,
+      #12372E
+    );
+}
+
+
+/* ================= TASK TOP ================= */
+
+.item-top{
+
+  display:flex;
+
+  align-items:flex-start;
+
+  gap:12px;
+}
+
+
+/* ================= CHECK ================= */
+
+.check{
+
+  width:27px;
+
+  height:27px;
+
+  border-radius:50%;
+
+  border:
+    2px solid
+    var(--green-dim);
+
+  background:
+    #0B1C18;
+
+  flex-shrink:0;
+
+  margin-top:1px;
+
+  cursor:pointer;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:#06120F;
+
+  font-size:14px;
+
+  font-weight:700;
+
+  padding:0;
+
+  transition:.15s;
+}
+
+
+.check:hover{
+
+  border-color:
+    var(--green);
+
+  transform:
+    scale(1.08);
+
+  box-shadow:
+    0 0 14px
+    rgba(33,243,165,.18);
+}
+
+
+li.item.done .check{
+
+  background:
+    var(--green);
+
+  border-color:
+    var(--green);
+
+  animation:
+    checkPop .35s
+    cubic-bezier(.34,1.6,.64,1);
+}
+
+
+/* ================= BODY ================= */
+
+.body{
+
+  flex:1;
+
+  min-width:0;
+}
+
+
+.text{
+
+  font-weight:600;
+
+  font-size:.93rem;
+
+  line-height:1.4;
+
+  word-break:break-word;
+}
+
+
+li.item.done .text{
+
+  color:
+    var(--ink-soft);
+
+  text-decoration:
+    line-through;
+
+  text-decoration-color:
+    var(--green);
+
+  text-decoration-thickness:
+    2px;
+}
+
+
+.stamp{
+
+  font-size:.62rem;
+
+  color:
+    var(--ink-soft);
+
+  margin-top:5px;
+}
+
+
+/* ================= PRIORITY ================= */
+
+.priority{
+
+  display:inline-block;
+
+  margin-top:7px;
+
+  font-size:.55rem;
+
+  font-weight:700;
+
+  padding:
+    4px 7px;
+
+  border-radius:999px;
+}
+
+
+.priority-low{
+
+  color:var(--green);
+
+  background:
+    rgba(33,243,165,.08);
+}
+
+
+.priority-medium{
+
+  color:var(--yellow);
+
+  background:
+    rgba(255,209,102,.08);
+}
+
+
+.priority-high{
+
+  color:var(--red);
+
+  background:
+    rgba(255,92,112,.08);
+}
+
+
+/* ================= ACTIONS ================= */
+
+.actions{
+
+  display:flex;
+
+  gap:5px;
+
+  flex-shrink:0;
+}
+
+
+.actions button{
+
+  background:
+    #172C27;
+
+  border:
+    none;
+
+  color:
+    var(--ink-soft);
+
+  border-radius:9px;
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  font-weight:600;
+
+  font-size:.62rem;
+
+  padding:
+    6px 9px;
+
+  cursor:pointer;
+
+  transition:.15s;
+}
+
+
+.actions button:hover{
+
+  background:
+    var(--cyan-dim);
+
+  color:
+    var(--cyan);
+
+  transform:
+    translateY(-1px);
+}
+
+
+.actions button.danger:hover{
+
+  background:
+    rgba(255,92,112,.12);
+
+  color:
+    var(--red);
+}
+
+
+/* ================= EDIT ================= */
+
+.edit-input{
+
+  width:100%;
+
+  font-family:
+    'Plus Jakarta Sans',
+    sans-serif;
+
+  font-weight:600;
+
+  font-size:.93rem;
+
+  color:var(--ink);
+
+  background:#0B1C18;
+
+  border:
+    2px solid
+    var(--green);
+
+  border-radius:10px;
+
+  padding:
+    7px 10px;
+
+  outline:none;
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty{
+
+  text-align:center;
+
+  padding:
+    60px 10px;
+
+  color:
+    var(--ink-soft);
+
+  font-family:
+    'Orbitron',
+    sans-serif;
+
+  font-size:.8rem;
+
+  animation:
+    floatIn .4s
+    ease-out both;
+}
+
+
+.empty .emoji{
+
+  font-size:2.3rem;
+
+  display:block;
+
+  margin-bottom:12px;
+
+  animation:
+    bob 2.4s
+    ease-in-out
+    infinite;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer.tally{
+
+  margin-top:17px;
+
+  font-size:.68rem;
+
+  color:
+    var(--ink-soft);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  font-weight:600;
+}
+
+
+footer .green{
+
+  color:
+    var(--green);
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes dropIn{
+
+  from{
+    opacity:0;
+    transform:
+      translateY(-16px);
+  }
+
+  to{
+    opacity:1;
+    transform:
+      translateY(0);
+  }
+}
+
+
+@keyframes floatIn{
+
+  from{
+    opacity:0;
+    transform:
+      translateY(20px)
+      scale(.97);
+  }
+
+  to{
+    opacity:1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes pulse{
+
+  0%,100%{
+    transform:scale(1);
+    opacity:1;
+  }
+
+  50%{
+    transform:scale(1.25);
+    opacity:.65;
+  }
+}
+
+
+@keyframes bob{
+
+  0%,100%{
+    transform:
+      translateY(0);
+  }
+
+  50%{
+    transform:
+      translateY(-8px);
+  }
+}
+
+
+@keyframes checkPop{
+
+  0%{
+    transform:scale(1);
+  }
+
+  40%{
+    transform:scale(.7);
+  }
+
+  70%{
+    transform:scale(1.25);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:520px){
+
+  body{
+    padding:
+      30px 14px 70px;
+  }
+
+  .title{
+    font-size:1.45rem;
+  }
+
+  .security-status{
+    font-size:.5rem;
+    padding:
+      6px 8px;
+  }
+
+  .add-row{
+    flex-direction:column;
+  }
+
+  .add-row button{
+    padding:13px;
+  }
+
+  .item-top{
+    gap:8px;
+  }
+
+  .actions button{
+    padding:
+      6px 7px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="sheet">
+
+
+<!-- HEADER -->
+
+<header>
+
+  <div>
+
+    <div class="title">
+
+      <span class="dot"></span>
+
+      CyberTask
+
+    </div>
+
+    <div class="sub">
+
+      Secure your day. Complete your mission.
+
+    </div>
+
+  </div>
+
+
+  <div class="security-status">
+
+    <span class="status-dot"></span>
+
+    SECURE
+
+  </div>
+
+</header>
+
+
+
+<!-- ADD TASK -->
+
+<form
+  class="add-row"
+  id="addForm"
+>
+
+  <input
+    type="text"
+    id="newTask"
+    placeholder="Add a security task..."
+    autocomplete="off"
+    maxlength="200"
+  >
+
+  <button type="submit">
+    ADD TASK
+  </button>
+
+</form>
+
+
+
+<!-- FILTER -->
+
+<div class="meta-row">
+
+  <div
+    class="filters"
+    id="filters"
+  >
+
+    <button
+      data-filter="all"
+      class="active"
+    >
+      ALL
+    </button>
+
+    <button
+      data-filter="active"
+    >
+      OPEN
+    </button>
+
+    <button
+      data-filter="done"
+    >
+      DONE
+    </button>
+
+  </div>
+
+
+  <div
+    class="progress-wrap"
+    id="progressWrap"
+  >
+    0%
+  </div>
+
+</div>
+
+
+
+<!-- PROGRESS -->
+
+<div class="progress-bar">
+
+  <div
+    class="progress-fill"
+    id="progressFill"
+  ></div>
+
+</div>
+
+
+
+<!-- TASK LIST -->
+
+<ul
+  class="list"
+  id="list"
+></ul>
+
+
+
+<!-- EMPTY -->
+
+<div
+  class="empty"
+  id="emptyState"
+  hidden
+>
+
+  <span class="emoji">
+    🛡️
+  </span>
+
+  No security missions yet.
+  Add your first task.
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<footer class="tally">
+
+  <span id="doneCount">
+    0 completed
+  </span>
+
+  <span
+    class="green"
+    id="openCount"
+  >
+    0 open
+  </span>
+
+</footer>
+
+
+</div>
+
+
+
+<script>
+
+const STORAGE_KEY =
+  "cyberTaskList";
+
+
+let tasks =
+  JSON.parse(
+    localStorage.getItem(
+      STORAGE_KEY
+    ) || "[]"
+  );
+
+
+let currentFilter =
+  "all";
+
+
+const addForm =
+  document.getElementById(
+    "addForm"
+  );
+
+
+const newTask =
+  document.getElementById(
+    "newTask"
+  );
+
+
+const list =
+  document.getElementById(
+    "list"
+  );
+
+
+const emptyState =
+  document.getElementById(
+    "emptyState"
+  );
+
+
+const progressFill =
+  document.getElementById(
+    "progressFill"
+  );
+
+
+const progressWrap =
+  document.getElementById(
+    "progressWrap"
+  );
+
+
+const doneCount =
+  document.getElementById(
+    "doneCount"
+  );
+
+
+const openCount =
+  document.getElementById(
+    "openCount"
+  );
+
+
+const filters =
+  document.getElementById(
+    "filters"
+  );
+
+
+
+/* SAVE */
+
+function saveTasks(){
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(tasks)
+  );
+
+}
+
+
+
+/* ADD TASK */
+
+addForm.addEventListener(
+  "submit",
+  function(e){
+
+    e.preventDefault();
+
+
+    const text =
+      newTask.value.trim();
+
+
+    if(!text){
+
+      newTask.focus();
+
+      return;
+
+    }
+
+
+    const task = {
+
+      id:
+        Date.now(),
+
+      text:
+        text,
+
+      done:
+        false,
+
+      priority:
+        "medium",
+
+      createdAt:
+        new Date()
+          .toLocaleString()
+
+    };
+
+
+    tasks.unshift(task);
+
+
+    saveTasks();
+
+
+    newTask.value="";
+
+
+    render();
+
+  }
+);
+
+
+
+/* FILTER */
+
+filters.addEventListener(
+  "click",
+  function(e){
+
+    const button =
+      e.target.closest(
+        "button"
+      );
+
+
+    if(!button) return;
+
+
+    currentFilter =
+      button.dataset.filter;
+
+
+    document
+      .querySelectorAll(
+        "#filters button"
+      )
+      .forEach(btn =>
+        btn.classList.remove(
+          "active"
+        )
+      );
+
+
+    button.classList.add(
+      "active"
+    );
+
+
+    render();
+
+  }
+);
+
+
+
+/* TOGGLE */
+
+function toggleTask(id){
+
+  tasks =
+    tasks.map(task => {
+
+      if(task.id === id){
+
+        return {
+          ...task,
+          done:!task.done
+        };
+
+      }
+
+      return task;
+
+    });
+
+
+  saveTasks();
+
+  render();
+
+}
+
+
+
+/* DELETE */
+
+function deleteTask(id){
+
+  const item =
+    document.querySelector(
+      `[data-id="${id}"]`
+    );
+
+
+  if(item){
+
+    item.style.opacity="0";
+
+    item.style.transform=
+      "translateX(60px) rotate(5deg) scale(.85)";
+
+
+    setTimeout(
+      ()=>{
+
+        tasks =
+          tasks.filter(
+            task =>
+              task.id !== id
+          );
+
+
+        saveTasks();
+
+        render();
+
+      },
+      300
+    );
+
+  }
+
+}
+
+
+
+/* EDIT */
+
+function editTask(id){
+
+  const task =
+    tasks.find(
+      t => t.id === id
+    );
+
+
+  if(!task) return;
+
+
+  const item =
+    document.querySelector(
+      `[data-id="${id}"]`
+    );
+
+
+  const body =
+    item.querySelector(
+      ".body"
+    );
+
+
+  body.innerHTML = `
+
+    <input
+      class="edit-input"
+      id="edit-${id}"
+      value="${escapeHTML(task.text)}"
+      maxlength="200"
+    >
+
+  `;
+
+
+  const input =
+    document.getElementById(
+      `edit-${id}`
+    );
+
+
+  input.focus();
+
+  input.select();
+
+
+  function finish(){
+
+    const value =
+      input.value.trim();
+
+
+    if(value){
+
+      task.text =
+        value;
+
+      saveTasks();
+
+    }
+
+
+    render();
+
+  }
+
+
+  input.addEventListener(
+    "keydown",
+    function(e){
+
+      if(e.key==="Enter"){
+
+        finish();
+
+      }
+
+
+      if(e.key==="Escape"){
+
+        render();
+
+      }
+
+    }
+  );
+
+
+  input.addEventListener(
+    "blur",
+    finish
+  );
+
+}
+
+
+
+/* CHANGE PRIORITY */
+
+function changePriority(id){
+
+  const task =
+    tasks.find(
+      t => t.id === id
+    );
+
+
+  if(!task) return;
+
+
+  if(task.priority === "low"){
+
+    task.priority =
+      "medium";
+
+  }
+
+  else if(
+    task.priority === "medium"
+  ){
+
+    task.priority =
+      "high";
+
+  }
+
+  else{
+
+    task.priority =
+      "low";
+
+  }
+
+
+  saveTasks();
+
+  render();
+
+}
+
+
+
+/* RENDER */
+
+function render(){
+
+  let filtered =
+    [...tasks];
+
+
+  if(
+    currentFilter === "active"
+  ){
+
+    filtered =
+      tasks.filter(
+        task => !task.done
+      );
+
+  }
+
+
+  if(
+    currentFilter === "done"
+  ){
+
+    filtered =
+      tasks.filter(
+        task => task.done
+      );
+
+  }
+
+
+  list.innerHTML="";
+
+
+  filtered.forEach(
+    task => {
+
+      const li =
+        document.createElement(
+          "li"
+        );
+
+
+      li.className="item";
+
+
+      if(task.done){
+
+        li.classList.add(
+          "done"
+        );
+
+      }
+
+
+      li.dataset.id =
+        task.id;
+
+
+      const priority =
+        task.priority || "medium";
+
+
+      li.innerHTML = `
+
+        <div class="item-top">
+
+
+          <button
+            class="check"
+            onclick="toggleTask(${task.id})"
+            title="Complete"
+          >
+            ${
+              task.done
+                ? "✓"
+                : ""
+            }
+          </button>
+
+
+          <div class="body">
+
+            <div class="text">
+              ${escapeHTML(task.text)}
+            </div>
+
+
+            <div class="stamp">
+              ${task.createdAt}
+            </div>
+
+
+            <span
+              class="priority priority-${priority}"
+              onclick="changePriority(${task.id})"
+              style="cursor:pointer"
+              title="Click to change priority"
+            >
+              ${priority.toUpperCase()} PRIORITY
+            </span>
+
+          </div>
+
+
+          <div class="actions">
+
+            <button
+              onclick="editTask(${task.id})"
+            >
+              Edit
+            </button>
+
+
+            <button
+              class="danger"
+              onclick="deleteTask(${task.id})"
+            >
+              Delete
+            </button>
+
+          </div>
+
+
+        </div>
+
+      `;
+
+
+      list.appendChild(li);
+
+    }
+  );
+
+
+  updateStats(filtered);
+
+}
+
+
+
+/* STATS */
+
+function updateStats(filtered){
+
+  const total =
+    tasks.length;
+
+
+  const done =
+    tasks.filter(
+      task => task.done
+    ).length;
+
+
+  const open =
+    total - done;
+
+
+  const percentage =
+    total === 0
+      ? 0
+      : Math.round(
+          (done / total) * 100
+        );
+
+
+  progressFill.style.width =
+    percentage + "%";
+
+
+  progressWrap.textContent =
+    percentage + "%";
+
+
+  doneCount.textContent =
+    `${done} completed`;
+
+
+  openCount.textContent =
+    `${open} open`;
+
+
+  emptyState.hidden =
+    filtered.length !== 0;
+
+}
+
+
+
+/* HTML PROTECTION */
+
+function escapeHTML(text){
+
+  const div =
+    document.createElement(
+      "div"
+    );
+
+
+  div.textContent =
+    text;
+
+
+  return div.innerHTML;
+
+}
+
+
+
+/* START */
+
+render();
+
+</script>
+
+</body>
+</html>
